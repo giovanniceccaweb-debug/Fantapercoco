@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fanta Percoco 2027 • Edizione Ufficiale del Bar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        percoco: {
+                            50: '#FFFDF7',
+                            100: '#FEF5E4',
+                            200: '#FDE4BA',
+                            300: '#FBC97E',
+                            400: '#F8AB48',
+                            500: '#F58C1E',
+                            600: '#E26D10',
+                            700: '#BB500E',
+                        },
+                        foglia: {
+                            500: '#3D8B40',
+                            600: '#2E6F31',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFFDF7;
+            background-image: radial-gradient(#FDE4BA 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 30px -10px rgba(226, 109, 16, 0.12), 0 4px 12px -4px rgba(0, 0, 0, 0.04);
+        }
+        .tab-active {
+            background: linear-gradient(135deg, #F8AB48, #E26D10);
+            color: white;
+            box-shadow: 0 4px 14px -2px rgba(226, 109, 16, 0.35);
+        }
+        .scrollbar-hide::-webkit-scrollbar { display: none; }
+        .scrollbar-hide { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="text-stone-800 antialiased pb-24">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-4 right-4 z-50 hidden transform transition-all duration-300 translate-y-[-10px] opacity-0">
+        <div id="toast-inner" class="bg-stone-900 text-white px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3 text-sm font-semibold border border-stone-700">
+            <span id="toast-icon">🍑</span>
+            <span id="toast-msg">Operazione completata!</span>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-percoco-200 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-percoco-400 to-percoco-600 flex items-center justify-center text-2xl shadow-md">
+                    🍑
+                </div>
+                <div>
+                    <h1 class="font-display font-bold text-xl sm:text-2xl text-stone-900 leading-none">
+                        Fanta Percoco <span class="text-percoco-600">2027</span>
+                    </h1>
+                    <p class="text-[11px] font-semibold text-stone-500 mt-0.5">Base Dicembre 2026 • Chi farà "u prucuec"?</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <!-- Saldo Percochi -->
+                <div class="bg-percoco-100 border border-percoco-300 px-3 py-1.5 rounded-2xl flex items-center gap-2">
+                    <span class="text-lg">💰</span>
+                    <div class="leading-tight">
+                        <span class="block text-[9px] font-bold uppercase text-percoco-700">Saldo</span>
+                        <span id="header-balance" class="font-display font-bold text-sm text-stone-900">1.000</span>
+                    </div>
+                </div>
+                <!-- Cloud Config Button -->
+                <button onclick="openModal('cloud-modal')" title="Collega Google Fogli" class="p-2.5 rounded-2xl bg-stone-100 hover:bg-percoco-100 text-stone-700 hover:text-percoco-700 border border-stone-200 transition">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Navigation Tabs -->
+        <div class="max-w-6xl mx-auto px-4 pb-3 flex gap-2 overflow-x-auto scrollbar-hide">
+            <button onclick="switchTab('coppie')" id="tab-coppie" class="tab-active shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center gap-1.5">
+                <span>💑</span> Coppie (11)
+            </button>
+            <button onclick="switchTab('single')" id="tab-single" class="shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-percoco-50 hover:bg-percoco-100 text-stone-700 border border-percoco-200 transition flex items-center gap-1.5">
+                <span>😎</span> Single & Multiple
+            </button>
+            <button onclick="switchTab('mesi')" id="tab-mesi" class="shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-percoco-50 hover:bg-percoco-100 text-stone-700 border border-percoco-200 transition flex items-center gap-1.5">
+                <span>🗓️</span> Mesi & Parto
+            </button>
+            <button onclick="switchTab('schedina')" id="tab-schedina" class="shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-percoco-50 hover:bg-percoco-100 text-stone-700 border border-percoco-200 transition flex items-center gap-1.5">
+                <span>🎟️</span> Schedina <span id="slip-badge" class="bg-stone-800 text-white text-[10px] px-1.5 py-0.5 rounded-full">0</span>
+            </button>
+            <button onclick="switchTab('classifica')" id="tab-classifica" class="shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-percoco-50 hover:bg-percoco-100 text-stone-700 border border-percoco-200 transition flex items-center gap-1.5">
+                <span>🏆</span> Classifica & VAR
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-4 py-6 space-y-6">
+
+        <!-- SECTION: COPPIE -->
+        <section id="section-coppie" class="space-y-5">
+            <div class="bg-white p-5 rounded-3xl card-shadow border border-percoco-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-display font-bold text-xl text-stone-800 flex items-center gap-2">
+                        <span>💑</span> Tabellone Coppie 2027
+                    </h2>
+                    <p class="text-sm text-stone-500 mt-0.5">Clicca sulla quota di una coppia per aggiungerla alla tua schedina!</p>
+                </div>
+            </div>
+
+            <div id="couples-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- SECTION: SINGLE & MULTIPLE -->
+        <section id="section-single" class="hidden space-y-6">
+            <div class="bg-white p-5 rounded-3xl card-shadow border border-percoco-200">
+                <h2 class="font-display font-bold text-xl text-stone-800 flex items-center gap-2">
+                    <span>😎</span> Single Indiziati 2027
+                </h2>
+                <p class="text-sm text-stone-500 mt-0.5">Anche i single possono fare il Percoco! Puntali secchi, oppure usa la <strong>Multipla Scenario</strong> o la <strong>Combo Single 2027</strong> qui sotto.</p>
+                <div id="singles-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mt-4">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <!-- Multipla Scenario -->
+                <div class="bg-white p-5 rounded-3xl card-shadow border border-percoco-200 space-y-4">
+                    <div>
+                        <span class="bg-percoco-100 text-percoco-700 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Combo Bomba</span>
+                        <h3 class="font-display font-bold text-lg text-stone-800 mt-1">🎲 Multipla Scenario Single</h3>
+                        <p class="text-xs text-stone-500">Scegli un single e spunta gli eventi: le quote si <strong>moltiplicano</strong> tra loro!</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Single</label>
+                        <select id="multi-single-select" onchange="calcSingleMulti()" class="w-full px-3 py-2.5 rounded-2xl border border-percoco-200 bg-percoco-50/50 font-semibold text-sm"></select>
+                    </div>
+                    <div id="multi-events-list" class="space-y-2">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="bg-percoco-50 border border-percoco-200 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase text-stone-500">Quota Multipla Totale</span>
+                            <span id="multi-total-odds" class="font-display font-bold text-2xl text-percoco-600">1.00</span>
+                        </div>
+                        <button onclick="addMultiToSlip()" class="px-4 py-2.5 rounded-2xl bg-percoco-500 hover:bg-percoco-600 text-white font-bold text-sm shadow transition">
+                            + Aggiungi Multipla
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Combo Single 2027 -->
+                <div class="bg-white p-5 rounded-3xl card-shadow border border-percoco-200 space-y-4">
+                    <div>
+                        <span class="bg-foglia-500/15 text-foglia-600 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Stesso Anno</span>
+                        <h3 class="font-display font-bold text-lg text-stone-800 mt-1">🤝 Combo Single 2027</h3>
+                        <p class="text-xs text-stone-500">Seleziona 2 o più single: scommetti che <strong>nel 2027 fanno il Percoco tutti insieme</strong> (es. Giovanni C. e Antonello C.).</p>
+                    </div>
+                    <div id="combo-singles-list" class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="bg-percoco-50 border border-percoco-200 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="block text-[10px] font-bold uppercase text-stone-500">Quota Combo 2027</span>
+                            <span id="combo-total-odds" class="font-display font-bold text-2xl text-foglia-600">1.00</span>
+                        </div>
+                        <button onclick="addComboToSlip()" class="px-4 py-2.5 rounded-2xl bg-foglia-500 hover:bg-foglia-600 text-white font-bold text-sm shadow transition">
+                            + Aggiungi Combo
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: MESI & TIPI DI PARTO -->
+        <section id="section-mesi" class="hidden space-y-6">
+            <div class="bg-white p-5 sm:p-6 rounded-3xl card-shadow border border-percoco-200 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-percoco-100 pb-4">
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h2 class="font-display font-bold text-xl text-stone-800 flex items-center gap-2">
+                                <span>🗓️</span> Antepost: Mese del Percoco & Nascita (+9 Mesi)
+                            </h2>
+                            <span class="bg-foglia-600 text-white text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Base Dicembre 2026</span>
+                        </div>
+                        <p class="text-sm text-stone-500 mt-0.5">Nessuna attesa in corso ora: scommetti su <strong>quando viene fatto il Percoco nel 2027</strong> (con data di nascita stimata dopo ~9 mesi).</p>
+                    </div>
+                    <div class="flex gap-1.5 flex-wrap">
+                        <button onclick="filterMonths('all')" class="month-filter-btn px-3 py-1.5 rounded-xl bg-percoco-500 text-white text-xs font-bold">Tutti</button>
+                        <button onclick="filterMonths('hot')" class="month-filter-btn px-3 py-1.5 rounded-xl bg-percoco-100 text-stone-700 text-xs font-bold">Caldi</button>
+                        <button onclick="filterMonths('special')" class="month-filter-btn px-3 py-1.5 rounded-xl bg-percoco-100 text-stone-700 text-xs font-bold">Prematura / Ritardo</button>
+                    </div>
+                </div>
+                <div id="months-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Tipi di Parto -->
+            <div class="bg-white p-5 sm:p-6 rounded-3xl card-shadow border border-percoco-200 space-y-4">
+                <div>
+                    <h2 class="font-display font-bold text-xl text-stone-800 flex items-center gap-2">
+                        <span>🏥</span> Speciale: Tipi di Parto 2027/2028
+                    </h2>
+                    <p class="text-sm text-stone-500 mt-0.5">Quote dedicate per indovinare la modalità di nascita del primo bambino del gruppo.</p>
+                </div>
+                <div id="delivery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: SCHEDINA -->
+        <section id="section-schedina" class="hidden space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-5 sm:p-6 rounded-3xl card-shadow border border-percoco-200 space-y-4">
+                    <div class="flex items-center justify-between border-b border-percoco-100 pb-3">
+                        <h2 class="font-display font-bold text-xl text-stone-800">🎟️ La Tua Schedina</h2>
+                        <button onclick="clearSlip()" class="text-xs font-bold text-red-500 hover:text-red-700">Svuota tutto</button>
+                    </div>
+                    <div id="slip-items-container" class="space-y-3">
+                        <!-- Populated by JS -->
+                    </div>
+
+                    <!-- Schedina Dialogata: Coppia/Single + Mese + Parto -->
+                    <div class="p-4 sm:p-5 rounded-3xl border-2 border-dashed border-percoco-300 bg-percoco-50/70 space-y-4">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                            <div>
+                                <span class="bg-percoco-200 text-percoco-700 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Nuova Funzione</span>
+                                <h3 class="font-display font-bold text-lg text-stone-900 mt-1">💬 Schedina Dialogata (Multipla 3-in-1)</h3>
+                                <p class="text-xs text-stone-600">Componi la tua giocata come una frase: <strong>Chi</strong> + <strong>Quando</strong> + <strong>Come</strong>.</p>
+                            </div>
+                            <div class="bg-white border border-percoco-300 px-3.5 py-2 rounded-2xl text-right shrink-0">
+                                <span class="block text-[9px] font-bold uppercase text-stone-500">Quota Combo</span>
+                                <span id="dialog-slip-odds" class="font-display font-bold text-xl text-percoco-600">0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-stone-600 mb-1">1. Chi fa il Percoco? (Coppia o Single)</label>
+                                <select id="dialog-couple-select" onchange="calcDialogSlip()" class="w-full px-3 py-2.5 rounded-2xl border border-percoco-200 bg-white text-sm font-semibold"></select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-stone-600 mb-1">2. Quando avverrà?</label>
+                                <select id="dialog-month-select" onchange="calcDialogSlip()" class="w-full px-3 py-2.5 rounded-2xl border border-percoco-200 bg-white text-sm font-semibold"></select>
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-bold uppercase text-stone-600 mb-1">3. Tipo di parto?</label>
+                                <select id="dialog-delivery-select" onchange="calcDialogSlip()" class="w-full px-3 py-2.5 rounded-2xl border border-percoco-200 bg-white text-sm font-semibold"></select>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-percoco-200 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <p id="dialog-slip-preview" class="text-sm font-semibold text-stone-800">
+                                Seleziona le voci per comporre la multipla...
+                            </p>
+                            <button type="button" onclick="addDialogSlipToMain()" class="shrink-0 px-4 py-2.5 rounded-2xl bg-foglia-500 hover:bg-foglia-600 text-white font-bold text-sm shadow transition">
+                                + Aggiungi Multipla
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-5 sm:p-6 rounded-3xl card-shadow border border-percoco-200 space-y-4 h-fit">
+                    <h3 class="font-display font-bold text-lg text-stone-800">👤 Dati Giocatore</h3>
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Nickname</label>
+                            <input id="player-name" type="text" placeholder="Es. Ciccio il Bomber" class="w-full px-3.5 py-2.5 rounded-2xl border border-percoco-200 bg-percoco-50/50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-percoco-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Email (per ricevuta)</label>
+                            <input id="player-email" type="email" placeholder="nome@email.it" class="w-full px-3.5 py-2.5 rounded-2xl border border-percoco-200 bg-percoco-50/50 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-percoco-400">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-stone-500 mb-1">Capitano (x2 punti)</label>
+                            <select id="player-captain" class="w-full px-3.5 py-2.5 rounded-2xl border border-percoco-200 bg-percoco-50/50 text-sm font-semibold"></select>
+                        </div>
+                    </div>
+
+                    <div class="bg-percoco-50 border border-percoco-200 rounded-2xl p-4 space-y-2 text-sm">
+                        <div class="flex justify-between">
+                            <span class="text-stone-600">Totale Puntato:</span>
+                            <span id="slip-total-stake" class="font-bold text-stone-900">0 Percochi</span>
+                        </div>
+                        <div class="flex justify-between border-t border-percoco-200 pt-2">
+                            <span class="text-stone-600">Vincita Potenziale:</span>
+                            <span id="slip-total-win" class="font-display font-bold text-lg text-foglia-600">0 pt</span>
+                        </div>
+                    </div>
+
+                    <button id="submit-slip-btn" onclick="submitSlip()" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-percoco-500 to-percoco-600 hover:from-percoco-600 hover:to-percoco-700 text-white font-display font-bold text-base shadow-lg transition">
+                        🚀 Invia Schedina al Banco
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: CLASSIFICA & VAR -->
+        <section id="section-classifica" class="hidden space-y-6">
+            <div class="bg-white p-5 sm:p-6 rounded-3xl card-shadow border border-percoco-200 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <h2 class="font-display font-bold text-xl text-stone-800 flex items-center gap-2">
+                        <span>🏆</span> Classifica del Bar 2027
+                    </h2>
+                    <button type="button" onclick="syncLeaderboardFromCloud(true)" class="px-3.5 py-1.5 rounded-xl bg-percoco-100 hover:bg-percoco-200 text-percoco-700 text-xs font-bold transition self-start sm:self-auto">
+                        🔄 Aggiorna da Fogli
+                    </button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-percoco-200 text-[11px] uppercase text-stone-500">
+                                <th class="py-2 pr-3">#</th>
+                                <th class="py-2 pr-3">Giocatore</th>
+                                <th class="py-2 pr-3">Schedine</th>
+                                <th class="py-2 pr-3">Puntato</th>
+                                <th class="py-2 text-right">FantaPt</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboard-body" class="divide-y divide-percoco-100">
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl card-shadow border border-percoco-200 space-y-4">
+                <h2 class="font-display font-bold text-xl text-stone-800 flex items-center gap-2">
+                    <span>📺</span> Sala VAR & Bonus/Malus
+                </h2>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <select id="var-target" class="px-3 py-2.5 rounded-2xl border border-percoco-200 bg-percoco-50/50 text-sm font-semibold"></select>
+                    <input id="var-note" type="text" placeholder="Es. Avvistati in farmacia..." class="px-3 py-2.5 rounded-2xl border border-percoco-200 bg-percoco-50/50 text-sm font-semibold">
+                    <button onclick="addVarLog()" class="px-4 py-2.5 rounded-2xl bg-stone-900 hover:bg-stone-800 text-white font-bold text-sm transition">
+                        📝 Registra al VAR
+                    </button>
+                </div>
+                <div id="var-log-list" class="space-y-2 pt-2">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- MODAL: GOOGLE SHEETS CLOUD URL -->
+    <div id="cloud-modal" class="fixed inset-0 z-50 hidden bg-stone-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-percoco-100 pb-3">
+                <h3 class="font-display font-bold text-xl text-stone-800">☁️ Collega Google Fogli</h3>
+                <button onclick="closeModal('cloud-modal')" class="text-stone-400 hover:text-stone-700 font-bold text-xl">✕</button>
+            </div>
+            <p class="text-xs text-stone-500">Incolla qui l'URL della tua App Web di Google Apps Script (facoltativo). Senza URL i dati restano salvati in locale nel browser.</p>
+            <input id="cloud-url-input" type="url" placeholder="https://script.google.com/macros/s/..." class="w-full px-3 py-2.5 rounded-2xl border border-percoco-200 text-sm">
+            <p id="cloud-status-msg" class="text-xs font-semibold text-stone-500 hidden"></p>
+            <div class="flex flex-wrap justify-between gap-2">
+                <button type="button" onclick="testCloudUrl()" class="px-4 py-2 rounded-2xl bg-percoco-100 hover:bg-percoco-200 text-percoco-700 font-bold text-sm">🧪 Testa invio</button>
+                <div class="flex gap-2">
+                    <button onclick="closeModal('cloud-modal')" class="px-4 py-2 rounded-2xl bg-stone-100 text-stone-700 font-bold text-sm">Chiudi</button>
+                    <button onclick="saveCloudUrl()" class="px-5 py-2 rounded-2xl bg-foglia-500 text-white font-bold text-sm">Salva URL</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const CLUE_DEFINITIONS = [
+            { id: 'stipendio', label: 'Stipendio fisso', weight: 14 },
+            { id: 'convivono', label: 'Convivono già', weight: 18 },
+            { id: 'casa', label: 'Disponibilità abitativa immediata', weight: 16 },
+            { id: 'figli', label: 'Hanno già parlato di figli', weight: 20 },
+            { id: 'aborto', label: "Poco inclini all'aborto", weight: 12 },
+            { id: 'nipotino', label: 'I genitori chiedono il nipotino/a', weight: 10 },
+            { id: 'orologio', label: 'Orologio biologico ancora attivo', weight: 10 }
+        ];
+
+        const SINGLE_SCENARIOS = [
+            { id: 'vacanza', label: '🏖️ Vacanza Estiva', odds: 2.50 },
+            { id: 'hangover', label: '🍺 Hangover Pesante', odds: 2.00 },
+            { id: 'gotica', label: '🖤 Incontro Gotica', odds: 33.00 },
+            { id: 'matrimonio', label: '💒 Invito a Matrimonio', odds: 3.50 }
+        ];
+
+        const BIRTH_MONTH_ODDS = [
+            { id: 'Percoco Gennaio 2027', conception: 'Gennaio 2027', birth: 'Ottobre 2027', icon: '🥂', odds: 2.85, tier: 'hot', tag: 'Subito a Gennaio' },
+            { id: 'Percoco Febbraio 2027', conception: 'Febbraio 2027', birth: 'Novembre 2027', icon: '💘', odds: 3.20, tier: 'hot', tag: 'San Valentino' },
+            { id: 'Percoco Marzo 2027', conception: 'Marzo 2027', birth: 'Dicembre 2027', icon: '🎄', odds: 3.80, tier: 'hot', tag: 'Sotto l’Albero' },
+            { id: 'Percoco Aprile 2027', conception: 'Aprile 2027', birth: 'Gennaio 2028', icon: '🌸', odds: 4.50, tier: 'mid', tag: 'Primavera' },
+            { id: 'Percoco Maggio 2027', conception: 'Maggio 2027', birth: 'Febbraio 2028', icon: '🌿', odds: 5.50, tier: 'mid', tag: 'Pre-Estate' },
+            { id: 'Percoco Giugno 2027', conception: 'Giugno 2027', birth: 'Marzo 2028', icon: '🍑', odds: 6.50, tier: 'mid', tag: 'Stagione Percoche' },
+            { id: 'Percoco Luglio 2027', conception: 'Luglio 2027', birth: 'Aprile 2028', icon: '☀️', odds: 7.50, tier: 'mid', tag: 'Estate Piena' },
+            { id: 'Percoco Agosto 2027', conception: 'Agosto 2027', birth: 'Maggio 2028', icon: '🏖️', odds: 8.50, tier: 'mid', tag: 'Ferragosto' },
+            { id: 'Percoco Settembre 2027', conception: 'Settembre 2027', birth: 'Giugno 2028', icon: '🍇', odds: 11.00, tier: 'longshot', tag: 'Vendemmia' },
+            { id: 'Percoco Ottobre 2027', conception: 'Ottobre 2027', birth: 'Luglio 2028', icon: '🍂', odds: 15.00, tier: 'longshot', tag: 'Autunno' },
+            { id: 'Percoco Novembre 2027', conception: 'Novembre 2027', birth: 'Agosto 2028', icon: '🧣', odds: 22.00, tier: 'longshot', tag: 'Tardo Autunno' },
+            { id: 'Percoco Dicembre 2027', conception: 'Dicembre 2027', birth: 'Settembre 2028', icon: '🎅', odds: 30.00, tier: 'longshot', tag: 'Ultimo Minuto' },
+            { id: 'Nascita Prematura', conception: 'Percoco 2027', birth: 'Prematura (<9 Mesi)', icon: '👶', odds: 18.50, tier: 'special', tag: 'Quota Alta' },
+            { id: 'Nascita in Ritardo', conception: 'Percoco 2027', birth: 'In Ritardo (>9 Mesi)', icon: '⏳', odds: 14.50, tier: 'special', tag: 'Induzione' }
+        ];
+
+        const DELIVERY_TYPES = [
+            { id: 'Parto Naturale', icon: '🌿', odds: 1.75, desc: 'Vaginale spontaneo a termine.' },
+            { id: 'Parto con Epidurale', icon: '💉', odds: 2.30, desc: 'Analgesia peridurale richiesta.' },
+            { id: 'Cesareo Programmato', icon: '📅', odds: 3.40, desc: 'Intervento pianificato in clinica.' },
+            { id: 'Cesareo d’Urgenza', icon: '🚨', odds: 5.50, desc: 'Cambio di programma all’ultimo.' },
+            { id: 'Parto in Acqua', icon: '🛁', odds: 12.00, desc: 'Vasca rilassante in sala parto.' },
+            { id: 'Parto Prematuro', icon: '⏱️', odds: 18.50, desc: 'Arrivo in anticipo (<37 settimane).' },
+            { id: 'Parto Indotto / Ritardo', icon: '⏳', odds: 14.50, desc: 'Oltre le 40 settimane.' }
+        ];
+
+        const DEFAULT_STATE = {
+            balance: 1000,
+            cloudUrl: '',
+            couples: [
+                { id: 'c1', name: 'Luca & Sarah', years: 5, clues: ['stipendio', 'convivono'] },
+                { id: 'c2', name: 'Pres & Sabrina', years: 5, clues: ['stipendio'] },
+                { id: 'c3', name: 'Alessio & Maria', years: 9, clues: ['stipendio', 'convivono', 'nipotino'] },
+                { id: 'c4', name: 'Pist & Elena', years: 9, clues: ['stipendio', 'casa'] },
+                { id: 'c5', name: 'Franco & Martina', years: 0.2, clues: [] },
+                { id: 'c6', name: 'Lello & Giorgia', years: 3, clues: [] },
+                { id: 'c7', name: 'Mario & Natalia', years: 1, clues: [] },
+                { id: 'c8', name: 'Laterza & Lucia', years: 8, clues: ['stipendio', 'figli'] },
+                { id: 'c10', name: 'Nicolò & Antonella', years: 5, clues: ['stipendio'] },
+                { id: 'c11', name: 'Giovanni & Mariasara', years: 4, clues: [] },
+                { id: 'c12', name: 'Peppe & Valentina', years: 1, clues: ['stipendio', 'casa', 'orologio'] }
+            ],
+            singles: [
+                { id: 's1', name: 'Giovanni C.', odds: 22.0 },
+                { id: 's2', name: 'Antonello C.', odds: 16.0 },
+                { id: 's3', name: 'Foca', odds: 35.0 },
+                { id: 's4', name: 'Leonardo', odds: 18.0 },
+                { id: 's5', name: 'Gaetano', odds: 25.0 },
+                { id: 's6', name: 'Annalisa', odds: 14.0 },
+                { id: 's7', name: 'Angelo', odds: 20.0 },
+                { id: 's8', name: 'Marco L.', odds: 25.0 }
+            ],
+            slip: [],
+            players: [
+                { name: 'Ciccio il Bomber', staked: 1000, points: 240 },
+                { name: 'Mimmo Sentenza', staked: 850, points: 190 },
+                { name: 'Tonino VAR', staked: 1000, points: 155 }
+            ],
+            varLogs: [
+                { time: 'Dic 2026', target: 'Alessio & Maria', note: 'Avvistati a guardare passeggini per finta.' }
+            ]
+        };
+
+        let state = JSON.parse(localStorage.getItem('fantaPercoco2027')) || DEFAULT_STATE;
+
+        function saveState() {
+            localStorage.setItem('fantaPercoco2027', JSON.stringify(state));
+        }
+
+        function calcCoupleOdds(years, clues) {
+            const yearsScore = Math.min(years * 5.2, 42);
+            const clueScore = (clues || []).reduce((sum, cid) => {
+                const def = CLUE_DEFINITIONS.find(d => d.id === cid);
+                return sum + (def ? def.weight : 0);
+            }, 0);
+            const index = Math.min(yearsScore + clueScore, 100);
+            const odds = 1.25 + (35 - 1.25) * Math.exp(-0.042 * index);
+            return Number(Math.max(1.25, Math.min(50, odds)).toFixed(2));
+        }
+
+        function showToast(msg, icon = '🍑') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            document.getElementById('toast-icon').textContent = icon;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.remove('translate-y-[-10px]', 'opacity-0');
+            }, 10);
+            setTimeout(() => {
+                toast.classList.add('translate-y-[-10px]', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2600);
+        }
+
+        function switchTab(tab) {
+            ['coppie', 'single', 'mesi', 'schedina', 'classifica'].forEach(t => {
+                document.getElementById(`section-${t}`).classList.toggle('hidden', t !== tab);
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = (t === tab)
+                    ? 'tab-active shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm transition flex items-center gap-1.5'
+                    : 'shrink-0 px-4 py-2 rounded-2xl font-bold text-xs sm:text-sm bg-percoco-50 hover:bg-percoco-100 text-stone-700 border border-percoco-200 transition flex items-center gap-1.5';
+            });
+            if (tab === 'classifica') {
+                syncLeaderboardFromCloud(false);
+            }
+        }
+
+        function getSelectedDialogTarget(val) {
+            if (val && val.startsWith('single:')) {
+                const s = state.singles.find(x => x.id === val.replace('single:', '')) || state.singles[0];
+                return s ? { name: `${s.name} (Single)`, odds: Number(s.odds), isSingle: true } : null;
+            }
+            const cid = val && val.startsWith('couple:') ? val.replace('couple:', '') : val;
+            const c = state.couples.find(x => x.id === cid) || state.couples[0];
+            return c ? { name: c.name, odds: calcCoupleOdds(c.years, c.clues), isSingle: false } : null;
+        }
+
+        function calcDialogSlip() {
+            const target = getSelectedDialogTarget(document.getElementById('dialog-couple-select').value);
+            const month = BIRTH_MONTH_ODDS.find(m => m.id === document.getElementById('dialog-month-select').value) || BIRTH_MONTH_ODDS[0];
+            const delivery = DELIVERY_TYPES.find(d => d.id === document.getElementById('dialog-delivery-select').value) || DELIVERY_TYPES[0];
+            const comboOdds = Number((target.odds * month.odds * delivery.odds * 0.90).toFixed(2));
+            document.getElementById('dialog-slip-odds').textContent = comboOdds.toFixed(2);
+            const verb = target.isSingle ? 'fa' : 'fanno';
+            document.getElementById('dialog-slip-preview').innerHTML = `“Se <strong>${target.name}</strong> ${verb} il Percoco a <strong>${month.conception}</strong> (nascita stimata <strong>${month.birth}</strong>), il parto sarà <strong>${delivery.id}</strong>.”`;
+        }
+
+        function addDialogSlipToMain() {
+            const target = getSelectedDialogTarget(document.getElementById('dialog-couple-select').value);
+            const month = BIRTH_MONTH_ODDS.find(m => m.id === document.getElementById('dialog-month-select').value) || BIRTH_MONTH_ODDS[0];
+            const delivery = DELIVERY_TYPES.find(d => d.id === document.getElementById('dialog-delivery-select').value) || DELIVERY_TYPES[0];
+            const comboOdds = Number((target.odds * month.odds * delivery.odds * 0.90).toFixed(2));
+            addToSlip(`${target.name} + ${month.id} + ${delivery.id}`, comboOdds, 'Multipla 3-in-1');
+        }
+
+        function calcSingleMulti() {
+            const single = state.singles.find(s => s.id === document.getElementById('multi-single-select').value) || state.singles[0];
+            if (!single) return;
+            let mult = single.odds;
+            document.querySelectorAll('.multi-ev-check:checked').forEach(chk => { mult *= parseFloat(chk.dataset.odds); });
+            document.getElementById('multi-total-odds').textContent = mult.toFixed(2);
+        }
+
+        function addMultiToSlip() {
+            const single = state.singles.find(s => s.id === document.getElementById('multi-single-select').value);
+            const checked = Array.from(document.querySelectorAll('.multi-ev-check:checked'));
+            if (!checked.length) return showToast('Spunta almeno un evento per la multipla!', '⚠️');
+            const names = checked.map(c => SINGLE_SCENARIOS.find(e => e.id === c.value).label.replace(/^.+\s/, '')).join(' + ');
+            addToSlip(`${single.name}: ${names}`, parseFloat(document.getElementById('multi-total-odds').textContent), 'Multipla');
+        }
+
+        function calcComboSingles() {
+            const checked = Array.from(document.querySelectorAll('.combo-single-check:checked'));
+            if (checked.length < 2) {
+                document.getElementById('combo-total-odds').textContent = '1.00';
+                return;
+            }
+            let odds = 0.88;
+            checked.forEach(chk => { odds *= parseFloat(chk.dataset.odds); });
+            document.getElementById('combo-total-odds').textContent = Math.max(1.20, odds).toFixed(2);
+        }
+
+        function addComboToSlip() {
+            const checked = Array.from(document.querySelectorAll('.combo-single-check:checked'));
+            if (checked.length < 2) return showToast('Seleziona almeno 2 single per la combo!', '⚠️');
+            const names = checked.map(chk => (state.singles.find(x => x.id === chk.value) || { name: chk.value }).name);
+            const last = names.pop();
+            addToSlip(`Nel 2027 il Percoco lo fanno ${names.join(', ')} e ${last}`, parseFloat(document.getElementById('combo-total-odds').textContent), 'Combo Single');
+        }
+
+        function addToSlip(label, odds, category) {
+            state.slip.push({ id: Date.now() + Math.random(), label, odds: Number(odds), category, stake: 100 });
+            saveState();
+            renderSlip();
+            document.getElementById('slip-badge').textContent = state.slip.length;
+            showToast(`Aggiunto: ${label} (@${Number(odds).toFixed(2)})`, '🎟️');
+        }
+
+        function updateStake(idx, val) { state.slip[idx].stake = Math.max(0, parseInt(val) || 0); saveState(); updateSlipTotals(); }
+        function removeSlipItem(idx) { state.slip.splice(idx, 1); saveState(); renderSlip(); document.getElementById('slip-badge').textContent = state.slip.length; }
+        function clearSlip() { state.slip = []; saveState(); renderSlip(); document.getElementById('slip-badge').textContent = '0'; }
+
+        function renderSlip() {
+            const container = document.getElementById('slip-items-container');
+            if (!state.slip.length) {
+                container.innerHTML = `<div class="text-center py-10 text-stone-400 font-semibold text-sm">La tua schedina è vuota. Clicca su una quota per iniziare!</div>`;
+                updateSlipTotals();
+                return;
+            }
+            container.innerHTML = state.slip.map((item, idx) => `
+                <div class="p-3.5 rounded-2xl border border-percoco-200 bg-percoco-50/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <span class="text-[10px] font-extrabold uppercase text-percoco-700 bg-percoco-100 px-2 py-0.5 rounded-full">${item.category}</span>
+                        <h4 class="font-bold text-sm text-stone-900 mt-1">${item.label}</h4>
+                        <span class="text-xs font-bold text-foglia-600">Quota: ${item.odds.toFixed(2)}</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <input type="number" min="10" step="10" value="${item.stake}" oninput="updateStake(${idx}, this.value)" class="w-24 px-3 py-1.5 rounded-xl border border-percoco-300 bg-white font-bold text-sm text-right">
+                        <button onclick="removeSlipItem(${idx})" class="p-2 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-bold text-xs">✕</button>
+                    </div>
+                </div>
+            `).join('');
+            updateSlipTotals();
+        }
+
+        function updateSlipTotals() {
+            const totalStake = state.slip.reduce((sum, i) => sum + (i.stake || 0), 0);
+            const totalWin = state.slip.reduce((sum, i) => sum + (i.stake || 0) * i.odds, 0);
+            document.getElementById('slip-total-stake').textContent = `${totalStake.toLocaleString('it-IT')} Percochi`;
+            document.getElementById('slip-total-win').textContent = `${Math.round(totalWin).toLocaleString('it-IT')} pt`;
+        }
+
+        async function submitSlip() {
+            const name = document.getElementById('player-name').value.trim();
+            const email = document.getElementById('player-email').value.trim();
+            const captain = document.getElementById('player-captain').value;
+
+            if (!name) return showToast('Inserisci un nickname!', '⚠️');
+            if (!state.slip.length) return showToast('La schedina è vuota!', '⚠️');
+
+            const totalStake = state.slip.reduce((sum, i) => sum + (i.stake || 0), 0);
+            if (totalStake <= 0) return showToast('Inserisci almeno 10 Percochi!', '⚠️');
+            if (totalStake > state.balance) return showToast('Saldo insufficiente!', '⚠️');
+
+            const btn = document.getElementById('submit-slip-btn');
+            btn.disabled = true;
+            btn.textContent = '⏳ Invio in corso...';
+
+            const slipId = 'slip_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7);
+            const betsSummary = state.slip.map(i => `${i.label} (${i.stake} @${i.odds.toFixed(2)})`).join(' | ');
+            const monthBet = state.slip.find(i => i.category === 'Mese');
+            const monthLabel = monthBet ? monthBet.label : 'Non specificato';
+
+            state.balance -= totalStake;
+
+            const existingPlayer = state.players.find(p => p.name.toLowerCase() === name.toLowerCase());
+            const estPoints = Math.round(state.slip.reduce((sum, i) => sum + (i.stake || 0) * i.odds * 0.1, 0));
+            if (existingPlayer) {
+                existingPlayer.staked = (existingPlayer.staked || 0) + totalStake;
+                existingPlayer.points = (existingPlayer.points || 0) + estPoints;
+            } else {
+                state.players.push({ name, staked: totalStake, points: estPoints });
+            }
+
+            saveState();
+            renderLeaderboard();
+            document.getElementById('header-balance').textContent = Number(state.balance).toLocaleString('it-IT');
+
+            if (state.cloudUrl) {
+                try {
+                    await fetch(state.cloudUrl, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'slip',
+                            slipId,
+                            nickname: name,
+                            email,
+                            month: monthLabel,
+                            captain,
+                            betsSummary,
+                            totalSpent: totalStake
+                        })
+                    });
+                    showToast('Schedina inviata al banco e salvata su Fogli!', '🚀');
+                } catch (err) {
+                    showToast('Salvata in locale (errore invio cloud).', '⚠️');
+                }
+            } else {
+                showToast('Schedina salvata in locale!', '🎟️');
+            }
+
+            clearSlip();
+            btn.disabled = false;
+            btn.textContent = '🚀 Invia Schedina al Banco';
+        }
+
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (el) el.classList.add('hidden');
+        }
+
+        function saveCloudUrl() {
+            const url = document.getElementById('cloud-url-input').value.trim();
+            const status = document.getElementById('cloud-status-msg');
+            if (url && (!url.startsWith('https://script.google.com/macros/s/') || !url.endsWith('/exec'))) {
+                status.textContent = 'Attenzione: l’URL deve iniziare con https://script.google.com/macros/s/ e finire con /exec';
+                status.className = 'text-xs font-semibold text-red-600';
+                status.classList.remove('hidden');
+                return;
+            }
+            state.cloudUrl = url;
+            saveState();
+            status.textContent = url ? 'URL salvato correttamente!' : 'URL rimosso (modalità locale).';
+            status.className = 'text-xs font-semibold text-foglia-600';
+            status.classList.remove('hidden');
+            showToast('Impostazioni cloud salvate!', '☁️');
+        }
+
+        async function testCloudUrl() {
+            saveCloudUrl();
+            const url = state.cloudUrl;
+            const status = document.getElementById('cloud-status-msg');
+            if (!url) return;
+            status.textContent = 'Invio test in corso...';
+            status.className = 'text-xs font-semibold text-stone-600';
+            status.classList.remove('hidden');
+            try {
+                await fetch(url, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        action: 'slip',
+                        slipId: 'test_' + Date.now(),
+                        nickname: 'Test VAR',
+                        email: '',
+                        month: 'Test',
+                        captain: 'Test',
+                        betsSummary: 'Test connessione',
+                        totalSpent: 0
+                    })
+                });
+                status.textContent = 'Test inviato! Controlla Esecuzioni su Apps Script e il tab Schedine.';
+                status.className = 'text-xs font-semibold text-foglia-600';
+            } catch (err) {
+                status.textContent = 'Errore di rete durante il test.';
+                status.className = 'text-xs font-semibold text-red-600';
+            }
+        }
+
+        async function syncLeaderboardFromCloud(showMsg = false) {
+            if (!state.cloudUrl) {
+                renderLeaderboard();
+                if (showMsg) showToast('Collega prima l’URL di Google Fogli dalla nuvola ☁️.', 'ℹ️');
+                return;
+            }
+            try {
+                const res = await fetch(state.cloudUrl);
+                const data = await res.json();
+                if (data && data.status === 'ok' && Array.isArray(data.slips)) {
+                    const map = new Map();
+                    data.slips.forEach(s => {
+                        const nick = (s.nickname || '').trim();
+                        if (!nick) return;
+                        const spent = Number(s.totalSpent || 0);
+                        const curr = map.get(nick.toLowerCase()) || { name: nick, slips: 0, staked: 0, points: 0 };
+                        curr.slips += 1;
+                        curr.staked += spent;
+                        curr.points += Math.round(spent * 0.25);
+                        map.set(nick.toLowerCase(), curr);
+                    });
+                    state.players = Array.from(map.values());
+                    saveState();
+                    renderLeaderboard();
+                    if (showMsg) showToast('Classifica aggiornata da Google Fogli!', '🏆');
+                }
+            } catch (err) {
+                renderLeaderboard();
+                if (showMsg) showToast('Impossibile leggere la classifica da Fogli.', '⚠️');
+            }
+        }
+
+        function renderLeaderboard() {
+            const tbody = document.getElementById('leaderboard-body');
+            if (!tbody) return;
+            const sorted = [...(state.players || [])].sort((a, b) => (b.points || 0) - (a.points || 0));
+            if (!sorted.length) {
+                tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-stone-400 font-semibold">Nessuna schedina registrata ancora.</td></tr>`;
+                return;
+            }
+            tbody.innerHTML = sorted.map((p, i) => `
+                <tr>
+                    <td class="py-2.5 pr-3 font-bold">${i === 0 ? '🥇' : i === 1 ? '🥈' : i === 2 ? '🥉' : i + 1}</td>
+                    <td class="py-2.5 pr-3 font-bold text-stone-900">${p.name}</td>
+                    <td class="py-2.5 pr-3 text-stone-600">${p.slips || 1}</td>
+                    <td class="py-2.5 pr-3 text-stone-600">${Number(p.staked || 0).toLocaleString('it-IT')}</td>
+                    <td class="py-2.5 text-right font-display font-bold text-percoco-600">${Number(p.points || 0).toLocaleString('it-IT')}</td>
+                </tr>
+            `).join('');
+        }
+
+        function addVarLog() {
+            const target = document.getElementById('var-target').value;
+            const note = document.getElementById('var-note').value.trim();
+            if (!note) return showToast('Scrivi una nota per il VAR!', '⚠️');
+            state.varLogs.unshift({
+                time: new Date().toLocaleDateString('it-IT', { day: '2-digit', month: 'short' }),
+                target,
+                note
+            });
+            document.getElementById('var-note').value = '';
+            saveState();
+            renderVar();
+            showToast('Segnalazione registrata al VAR!', '📺');
+        }
+
+        function renderVar() {
+            const list = document.getElementById('var-log-list');
+            if (!list) return;
+            list.innerHTML = (state.varLogs || []).map(v => `
+                <div class="p-3 rounded-2xl border border-percoco-200 bg-percoco-50/50 flex items-start justify-between gap-3 text-sm">
+                    <div>
+                        <span class="font-bold text-stone-900">${v.target}</span>
+                        <p class="text-stone-600 text-xs mt-0.5">${v.note}</p>
+                    </div>
+                    <span class="text-[11px] font-bold text-stone-400 shrink-0">${v.time}</span>
+                </div>
+            `).join('');
+        }
+
+        function renderCouples() {
+            const grid = document.getElementById('couples-grid');
+            if (!grid) return;
+            grid.innerHTML = state.couples.map(c => {
+                const odds = calcCoupleOdds(c.years, c.clues);
+                const clueTags = (c.clues || []).map(cid => {
+                    const def = CLUE_DEFINITIONS.find(d => d.id === cid);
+                    return def ? `<span class="text-[10px] font-bold bg-percoco-100 text-percoco-700 px-2 py-0.5 rounded-full">${def.label}</span>` : '';
+                }).join('');
+                return `
+                    <div class="bg-white p-4 rounded-3xl card-shadow border border-percoco-200 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="font-display font-bold text-lg text-stone-900">${c.name}</h3>
+                                <span class="text-xs font-bold text-stone-500">${c.years} ${c.years === 1 ? 'anno' : 'anni'}</span>
+                            </div>
+                            <div class="flex flex-wrap gap-1 mt-2">${clueTags}</div>
+                        </div>
+                        <button type="button" onclick="addToSlip('${c.name}', ${odds}, 'Coppia')" class="w-full py-2.5 rounded-2xl bg-percoco-500 hover:bg-percoco-600 text-white font-bold text-sm transition">
+                            Punta @ ${odds.toFixed(2)}
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderSingles() {
+            const grid = document.getElementById('singles-grid');
+            if (grid) {
+                grid.innerHTML = state.singles.map(s => `
+                    <div class="p-3.5 rounded-2xl border border-percoco-200 bg-percoco-50/60 flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-bold text-sm text-stone-900">${s.name}</div>
+                            <div class="text-xs font-bold text-foglia-600">@ ${Number(s.odds).toFixed(2)}</div>
+                        </div>
+                        <button type="button" onclick="addToSlip('${s.name} (Single)', ${Number(s.odds)}, 'Single')" class="px-3 py-1.5 rounded-xl bg-percoco-500 hover:bg-percoco-600 text-white font-bold text-xs transition">
+                            + Punta
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            const multiSelect = document.getElementById('multi-single-select');
+            if (multiSelect) {
+                const prev = multiSelect.value;
+                multiSelect.innerHTML = state.singles.map(s => `<option value="${s.id}">${s.name} (@${Number(s.odds).toFixed(2)})</option>`).join('');
+                if (prev) multiSelect.value = prev;
+            }
+
+            const eventsList = document.getElementById('multi-events-list');
+            if (eventsList) {
+                eventsList.innerHTML = SINGLE_SCENARIOS.map(ev => `
+                    <label class="flex items-center justify-between p-2.5 rounded-2xl border border-percoco-200 bg-percoco-50/40 cursor-pointer text-sm font-semibold">
+                        <span class="flex items-center gap-2">
+                            <input type="checkbox" class="multi-ev-check rounded" value="${ev.id}" data-odds="${ev.odds}" onchange="calcSingleMulti()">
+                            ${ev.label}
+                        </span>
+                        <span class="text-xs font-bold text-percoco-700">x${ev.odds.toFixed(2)}</span>
+                    </label>
+                `).join('');
+            }
+
+            const comboList = document.getElementById('combo-singles-list');
+            if (comboList) {
+                comboList.innerHTML = state.singles.map(s => `
+                    <label class="flex items-center justify-between p-2.5 rounded-2xl border border-percoco-200 bg-percoco-50/40 cursor-pointer text-xs font-bold">
+                        <span class="flex items-center gap-2">
+                            <input type="checkbox" class="combo-single-check rounded" value="${s.id}" data-odds="${s.odds}" onchange="calcComboSingles()">
+                            ${s.name}
+                        </span>
+                        <span class="text-foglia-600">@${Number(s.odds).toFixed(2)}</span>
+                    </label>
+                `).join('');
+            }
+
+            calcSingleMulti();
+            calcComboSingles();
+        }
+
+        let currentMonthFilter = 'all';
+
+        function filterMonths(tier) {
+            currentMonthFilter = tier;
+            document.querySelectorAll('.month-filter-btn').forEach(btn => {
+                const isActive = btn.getAttribute('onclick')?.includes(`'${tier}'`);
+                btn.className = isActive
+                    ? 'month-filter-btn px-3 py-1.5 rounded-xl bg-percoco-500 text-white text-xs font-bold'
+                    : 'month-filter-btn px-3 py-1.5 rounded-xl bg-percoco-100 text-stone-700 text-xs font-bold';
+            });
+            renderMonths();
+        }
+
+        function renderMonths() {
+            const grid = document.getElementById('months-grid');
+            if (grid) {
+                const filtered = BIRTH_MONTH_ODDS.filter(m => {
+                    if (currentMonthFilter === 'hot') return m.tier === 'hot';
+                    if (currentMonthFilter === 'special') return m.tier === 'special' || m.tier === 'longshot';
+                    return true;
+                });
+                grid.innerHTML = filtered.map(m => `
+                    <div class="p-4 rounded-2xl border border-percoco-200 bg-percoco-50/50 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="font-bold text-sm text-stone-900">${m.icon} ${m.id}</span>
+                                <span class="text-[10px] font-extrabold uppercase bg-white border border-percoco-200 px-2 py-0.5 rounded-full text-percoco-700">${m.tag}</span>
+                            </div>
+                            <div class="text-xs text-stone-500 mt-1">Nascita stimata: <strong>${m.birth}</strong></div>
+                        </div>
+                        <button type="button" onclick="addToSlip('${m.id}', ${m.odds}, 'Mese')" class="w-full py-2 rounded-xl bg-percoco-500 hover:bg-percoco-600 text-white font-bold text-xs transition">
+                            Punta @ ${m.odds.toFixed(2)}
+                        </button>
+                    </div>
+                `).join('');
+            }
+
+            const delGrid = document.getElementById('delivery-grid');
+            if (delGrid) {
+                delGrid.innerHTML = DELIVERY_TYPES.map(d => `
+                    <div class="p-4 rounded-2xl border border-percoco-200 bg-percoco-50/50 flex flex-col justify-between gap-3">
+                        <div>
+                            <div class="font-bold text-sm text-stone-900">${d.icon} ${d.id}</div>
+                            <div class="text-xs text-stone-500 mt-1">${d.desc}</div>
+                        </div>
+                        <button type="button" onclick="addToSlip('${d.id}', ${d.odds}, 'Parto')" class="w-full py-2 rounded-xl bg-foglia-500 hover:bg-foglia-600 text-white font-bold text-xs transition">
+                            Punta @ ${d.odds.toFixed(2)}
+                        </button>
+                    </div>
+                `).join('');
+            }
+        }
+
+        function populateSelects() {
+            const dialogTarget = document.getElementById('dialog-couple-select');
+            if (dialogTarget) {
+                const coupleOpts = state.couples.map(c => `<option value="couple:${c.id}">${c.name} (Coppia)</option>`).join('');
+                const singleOpts = state.singles.map(s => `<option value="single:${s.id}">${s.name} (Single)</option>`).join('');
+                dialogTarget.innerHTML = `<optgroup label="Coppie">${coupleOpts}</optgroup><optgroup label="Single">${singleOpts}</optgroup>`;
+            }
+
+            const dialogMonth = document.getElementById('dialog-month-select');
+            if (dialogMonth) {
+                dialogMonth.innerHTML = BIRTH_MONTH_ODDS.map(m => `<option value="${m.id}">${m.id} (@${m.odds.toFixed(2)})</option>`).join('');
+            }
+
+            const dialogDelivery = document.getElementById('dialog-delivery-select');
+            if (dialogDelivery) {
+                dialogDelivery.innerHTML = DELIVERY_TYPES.map(d => `<option value="${d.id}">${d.id} (@${d.odds.toFixed(2)})</option>`).join('');
+            }
+
+            const captainSelect = document.getElementById('player-captain');
+            if (captainSelect) {
+                captainSelect.innerHTML = [
+                    ...state.couples.map(c => `<option value="${c.name}">${c.name}</option>`),
+                    ...state.singles.map(s => `<option value="${s.name}">${s.name}</option>`)
+                ].join('');
+            }
+
+            const varTarget = document.getElementById('var-target');
+            if (varTarget) {
+                varTarget.innerHTML = [
+                    ...state.couples.map(c => `<option value="${c.name}">${c.name}</option>`),
+                    ...state.singles.map(s => `<option value="${s.name}">${s.name}</option>`)
+                ].join('');
+            }
+
+            calcDialogSlip();
+        }
+
+        function renderAll() {
+            document.getElementById('header-balance').textContent = Number(state.balance || 0).toLocaleString('it-IT');
+            document.getElementById('slip-badge').textContent = state.slip.length;
+            renderCouples();
+            renderSingles();
+            renderMonths();
+            populateSelects();
+            renderSlip();
+            renderLeaderboard();
+            renderVar();
+        }
+
+        window.onload = () => {
+            document.getElementById('cloud-url-input').value = state.cloudUrl || '';
+            renderAll();
+            if (state.cloudUrl) {
+                syncLeaderboardFromCloud(false);
+            }
+        };
+    </script>
+</body>
+</html>
